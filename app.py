@@ -4,54 +4,80 @@
 while True:
     try:
         nuevafactura = input("Desea realizar una factura? si / no: ").lower()
+
         if nuevafactura == "si":
-        
+
             print("--------------------")
             print("|Nombre del cliente|")
             print("--------------------")
-            client_name = input("Ingresar nombre del cliente: ")
+
+            # VALIDACIÓN NOMBRE (solo letras y espacios)
+            while True:
+                client_name = input("Ingresar nombre del cliente: ").strip()
+                if client_name.replace(" ", "").isalpha() and client_name != "":
+                    break
+                else:
+                    print("Nombre no válido. no has escrito algo valido solo se permiten letras.")
 
             print("---------------------")
             print("|Precio del Producto|")
             print("---------------------")
 
-            #  VALIDACIÓN PRECIO
+            # VALIDACIÓN PRECIO
             while True:
-                producto_valor = float(input("Ingresar valor del producto: "))
-                if producto_valor > 0:
-                    break
+                entrada_valor = input("Ingresar valor del producto: ")
+
+                # Eliminar puntos de miles
+                entrada_valor = entrada_valor.replace(".", "").replace(",", "")
+
+                if entrada_valor.isdigit():
+                    producto_valor = float(entrada_valor)
+                    if producto_valor > 0:
+                        break
+                    else:
+                        print("Valor no válido. Debe ser mayor que 0.")
                 else:
-                    print("Valor no válido. Debe ser mayor que 0.")
-                    continue
+                    print("Error: debes ingresar solo números.")
+
             print("El valor unitario de tu producto es: {}".format(producto_valor))
 
             print("----------------------")
             print("|Cantidad de Producto|")
             print("----------------------")
 
-            # 🔹 VALIDACIÓN CANTIDAD
+            # VALIDACIÓN CANTIDAD
             while True:
-                producto_cantidad = int(input("Ingresar cantidad del producto: "))
-                if producto_cantidad > 0:
-                    break
+                entrada_cantidad = input("Ingresar cantidad del producto: ")
+
+                if entrada_cantidad.isdigit():
+                    producto_cantidad = int(entrada_cantidad)
+                    if producto_cantidad > 0:
+                        break
+                    else:
+                        print("Valor no válido. Debe ser mayor que 0.")
                 else:
-                    print("Valor no válido. Debe ser mayor que 0.")
+                    print("Error: debes ingresar solo números enteros.")
 
             print("La cantidad de unidades de tu producto es: {}".format(producto_cantidad))
-                    
+
             print("----------------------")
             print("|    Membresia vip   |")
             print("----------------------")
 
-            membresia = input("Tiene membresia vip si / no: ").lower()
-            subtotal = producto_valor * producto_cantidad
+            # VALIDACIÓN MEMBRESÍA
+            while True:
+                membresia = input("Tiene membresia vip si / no: ").lower()
+                if membresia == "si":
+                    valordescuento = (producto_valor * producto_cantidad) * 0.10
+                    break
+                elif membresia == "no":
+                    valordescuento = 0
+                    break
+                else:
+                    print("Valor no permitido, por favor ingresa si / no.")
 
-            if membresia == "si":
-                valordescuento = subtotal * 0.10
-                valortotal = subtotal - valordescuento
-            else:
-                valordescuento = 0
-                valortotal = subtotal
+            subtotal = producto_valor * producto_cantidad
+            valortotal = subtotal - valordescuento
 
             print("---------------------------------------")
             print("|El nombre del cliente es: {}|".format(client_name))
@@ -60,11 +86,14 @@ while True:
             print("|EL total a pagar es {}|".format(valortotal))
             print("---------------------------------------")
 
-        else:
+        elif nuevafactura == "no":
             print("--------------------")
             print("|Muchas gracias, nos vemos la proxima|")
             print("--------------------")
             break
+
+        else:
+            print("Valor no permitido, por favor ingresa si / no.")
 
     except ValueError:
         print("Error: debes ingresar un número válido.")
