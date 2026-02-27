@@ -81,9 +81,9 @@ while True:
 
             print("---------------------------------------")
             print("|El nombre del cliente es: {}|".format(client_name))
-            print("|EL subtotal de la compra es: {}|".format(subtotal))
-            print("|EL valor de descuento aplicado es {}|".format(valordescuento))
-            print("|EL total a pagar es {}|".format(valortotal))
+            print("|EL subtotal de la compra es: {:.1f}|".format(subtotal))
+            print("|EL valor de descuento aplicado es {:.1f}|" .format(valordescuento))
+            print("|EL total a pagar es {:.1f}|".format(valortotal))
             print("---------------------------------------")
 
         elif nuevafactura == "no":
