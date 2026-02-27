@@ -1,53 +1,70 @@
 #software para las ventas diarias
 #solicitamos la siguiente informacion del cliente
 
-from ast import Break
+while True:
+    try:
+        nuevafactura = input("Desea realizar una factura? si / no: ").lower()
+        if nuevafactura == "si":
+        
+            print("--------------------")
+            print("|Nombre del cliente|")
+            print("--------------------")
+            client_name = input("Ingresar nombre del cliente: ")
 
+            print("---------------------")
+            print("|Precio del Producto|")
+            print("---------------------")
 
-print("--------------------")
-print("|Nombre del cliente|")
-print("--------------------")
-client_name = input("Ingresar nombre del cliente: ")
+            #  VALIDACIÓN PRECIO
+            while True:
+                producto_valor = float(input("Ingresar valor del producto: "))
+                if producto_valor > 0:
+                    break
+                else:
+                    print("Valor no válido. Debe ser mayor que 0.")
+                    continue
+            print("El valor unitario de tu producto es: {}".format(producto_valor))
 
-print("---------------------")
-print("|Precio del Producto|")
-print("---------------------")
-try:
-    producto_valor = float(input("Ingresar valor del producto: "))
-    if producto_valor <=0:
-        print("valor no valido")
-    elif producto_valor > 0:
-        print("----------------------")
-        print("|Cantidad de Producto|")
-        print("----------------------")
-    producto_cantidad = int(input("Ingresar cantidad del producto: "))
-    if producto_cantidad <=0:
-        print("valor no valido")
-    elif producto_cantidad > 0:
-        print("----------------------")
-        print("|    Membresia vip   |")
-        print("----------------------")
+            print("----------------------")
+            print("|Cantidad de Producto|")
+            print("----------------------")
 
-    membresia = input("tiene membresia vip si, no: ").lower()
-    subtotal = producto_valor * producto_cantidad
+            # 🔹 VALIDACIÓN CANTIDAD
+            while True:
+                producto_cantidad = int(input("Ingresar cantidad del producto: "))
+                if producto_cantidad > 0:
+                    break
+                else:
+                    print("Valor no válido. Debe ser mayor que 0.")
 
+            print("La cantidad de unidades de tu producto es: {}".format(producto_cantidad))
+                    
+            print("----------------------")
+            print("|    Membresia vip   |")
+            print("----------------------")
 
-    if membresia == "si":
-        valordescuento = subtotal * 0.10
-        valortotal = subtotal - valordescuento
-        print("---------------------------------------")
-        print("|El nombre del cliente es: {}         |".format(client_name))
-        print("|EL subtotal de la compra es: {}      |".format(subtotal))
-        print("|EL valor de descuento aplicado es {} |".format(valordescuento))
-        print("|EL total como pago final es {}       |".format(valortotal))
-        print("---------------------------------------")
-    else:
-        print("---------------------------------------")
-        print("|El nombre del cliente es: {}         |".format(client_name))
-        print("|EL subtotal de la compra es: {}      |".format(subtotal))
-        print("|EL valor de descuento aplicado es 0  |")
-        print("|EL total a pagar es {}               |".format(subtotal))
-        print("---------------------------------------") 
-        print("obten nuestra membresia y lleva un 10 porciento de descuento en todo lo que compres")
-except ValueError:
-    print("sytem error")       
+            membresia = input("Tiene membresia vip si / no: ").lower()
+            subtotal = producto_valor * producto_cantidad
+
+            if membresia == "si":
+                valordescuento = subtotal * 0.10
+                valortotal = subtotal - valordescuento
+            else:
+                valordescuento = 0
+                valortotal = subtotal
+
+            print("---------------------------------------")
+            print("|El nombre del cliente es: {}|".format(client_name))
+            print("|EL subtotal de la compra es: {}|".format(subtotal))
+            print("|EL valor de descuento aplicado es {}|".format(valordescuento))
+            print("|EL total a pagar es {}|".format(valortotal))
+            print("---------------------------------------")
+
+        else:
+            print("--------------------")
+            print("|Muchas gracias, nos vemos la proxima|")
+            print("--------------------")
+            break
+
+    except ValueError:
+        print("Error: debes ingresar un número válido.")
